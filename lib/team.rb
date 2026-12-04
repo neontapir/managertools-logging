@@ -32,8 +32,6 @@ class Team
     end
     result
   end
-    end
-  end
 
   # Return a suitable string used for the team's filesystem folder
   def path
