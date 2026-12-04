@@ -69,13 +69,19 @@ group :test do
   gem 'aruba' #, '> 0.14.10'
   gem 'fuubar'
   gem 'guard-rspec'
-  source 'https://gem.mutant.dev' do # license set with bundle config
-    gem 'mutant-license'
-  end
-  gem 'mutant-rspec'
   gem 'rspec'
   gem 'rspec-pride'
   gem 'simplecov'
   gem 'timecop'
   gem 'wdm' #, '>= 0.1.0' if Gem.win_platform?
+end
+
+# Mutation testing needs a paid license, so it stays out of CI.
+# Locally, enable it once with `bundle config set --local with mutation`
+# (the license is set with bundle config for gem.mutant.dev), then `rake mutant`.
+group :mutation, optional: true do
+  source 'https://gem.mutant.dev' do
+    gem 'mutant-license'
+  end
+  gem 'mutant-rspec'
 end
