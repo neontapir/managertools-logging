@@ -20,12 +20,7 @@ module EmployeeFinder
   def parse_dir(dir)
     paths = dir.split_path
     _root, team, name = paths
-    # If this looks like a team folder (no employee name component), handle it differently
-    if File.basename(dir) == name
-      EmployeeSpecification.new(team: team, first: '', last: '')
-    else
-      EmployeeSpecification.new(team: team, **parse_name(name))
-    end
+    EmployeeSpecification.new(team: team, **parse_name(name))
   end
 
   # Parse a string as though it is part of an employee spec and return the result
@@ -53,8 +48,7 @@ module EmployeeFinder
     result = []
     key = sanitize_search_string(search_string)
     
-    safe_glob_pattern = File.expand_path("#{root}/*/*").gsub(/\.\./, '')
-    Dir.glob(safe_glob_pattern) do |folder|
+    Dir.glob("#{root}/*/*") do |folder|
       next unless Dir.exist? folder
       next unless folder.include?(key)
 
@@ -74,7 +68,7 @@ module EmployeeFinder
   # @return [Employee] an Employee object
   def find(search_string)
     result = search(search_string)
-    result.select { |emp| !project?(emp.to_h) }.min
+    result.min
   end
 
   # returns true if found item is a project, not an employee
