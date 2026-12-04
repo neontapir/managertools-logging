@@ -19,12 +19,11 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
-        # Due to https://github.com/actions/runner/issues/849, we have to use quotes for '3.0'
-        # ruby: ["3.0", head, jruby-head, truffleruby-head]
-        ruby: ["3.0"]
+        # Quote versions: unquoted 3.0 or 4.0 is parsed as a float and loses its minor version
+        ruby: ["4.0"]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
         # To automatically get bug fixes and new Ruby versions for ruby/setup-ruby,
         # change this to (see https://github.com/ruby/setup-ruby#versioning):
       - uses: ruby/setup-ruby@v1
